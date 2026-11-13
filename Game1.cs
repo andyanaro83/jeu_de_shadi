@@ -180,14 +180,13 @@ namespace JeuDeShadi
                 {
                     if ((i+j) % 2 == 0)
                     {
-                        if (i < TailleGrille / 2)
+                        if (i < (TailleGrille / 2)-1)
                         {
                             plateauDeJeu[j, i] = NOIR;
                         }
-                        else
+                        else if (i > TailleGrille / 2)
                             plateauDeJeu[j, i] = BLANC;
-                    }
-                    
+                    }                    
                 }
             }
 
@@ -210,7 +209,18 @@ namespace JeuDeShadi
             // - si couleur vaut BLANC, retourner -1 ;
             // - sinon, retourner +1.
             // Utilisez if / else et return.
-            return 0;
+            if (couleur == BLANC)
+            {
+                return -1;
+            }
+            else if (couleur == NOIR)
+            {
+                return 1;
+            }
+            else
+            {
+                return 0;
+            }
         }
 
         /// <summary>
@@ -229,7 +239,13 @@ namespace JeuDeShadi
             // TODO ÉLÈVE :
             // Construisez une condition qui vérifie que x et y sont tous les deux
             // des indices valides du tableau. Vous pouvez utiliser &&.
-            return false;
+            if (x>=0 && x< TailleGrille && y>=0 && y< TailleGrille )
+            {
+                return true;
+            }else
+            { 
+                return false;
+            }
         }
 
         /// <summary>
@@ -263,7 +279,17 @@ namespace JeuDeShadi
             // Lorsqu'une case contient un pion de joueurCourant :
             // - appelez MarquerPionTrouvePourTest(x, y) ;
             // - appelez GenererCoupsPourPion(x, y).
-
+            for (int i=0; i< TailleGrille; i++)
+            {
+                for (int j=0; j< TailleGrille; j++)
+                {
+                    if (plateauDeJeu[j, i] == joueurCourant)
+                    {
+                        MarquerPionTrouvePourTest(j, i);
+                        GenererCoupsPourPion(j, i);
+                    }
+                }
+            }
 
             TerminerRechercheCoups();
         }
