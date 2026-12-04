@@ -393,10 +393,9 @@ namespace JeuDeShadi
 
 
 
+
                 // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
                 int[] directionsY = { avant, -avant };
-
-
 
             // TODO ÉLÈVE - B : PRISES
             // Une prise est possible lorsqu'un pion adverse se trouve sur la case
@@ -429,6 +428,7 @@ namespace JeuDeShadi
                     }
                 }
             }
+
         }
 
         /// <summary>
