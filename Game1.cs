@@ -469,6 +469,19 @@ namespace JeuDeShadi
             // - sinon appeler TerminerTour(couleurPion).
             //
             // À vous de déterminer l'ordre des traitements et les calculs utiles.
+
+            
+            if (estUnePrise == true)
+            {
+                //supprimer le pion adverse
+                AjouterPrise(xDepart,yDepart, xArrivee, yArrivee);
+
+            }
+            else 
+            {
+                //déplacer le pion dans le plateauDeJeu
+                
+            }
         }
 
         // =====================================================================
