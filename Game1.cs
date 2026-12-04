@@ -339,10 +339,64 @@ namespace JeuDeShadi
             // - les coordonnées à calculer ;
             // - l'ordre des vérifications ;
             // - la boucle et les conditions nécessaires.
+            for (int i = 0; i < decalagesX.Length; i++)
+            {
+                int xDestination = x + decalagesX[i];
+                int yDestination = y + avant;
+                if (DansLesLimites(xDestination, yDestination))
+                {
+                    if (plateauDeJeu[xDestination, yDestination] == VIDE)
+                    {
+                        AjouterDeplacement(x, y, xDestination, yDestination);
+                    }
+                }
+            }
+
+            if (joueurCourant == couleurPion)
+            {
+               
+                /*
+                 * 
+                 * Solution qui fonctionne bien mais avec 2 if qui sont quasiment les memes : On peut améliorer en faisant une boucle.
+                 * 
+                if (DansLesLimites(x - 1, y - 1))
+                {
+                    if (!(plateauDeJeu[x - 1, y - 1] == joueurCourant || plateauDeJeu[x - 1, y - 1] == (-joueurCourant)))
+                    {
+                        AjouterDeplacement(x, y, x - 1, y - 1);
+                    }
+                }
+                if (DansLesLimites(x + 1, y - 1))
+                {
+                    if (!(plateauDeJeu[x + 1, y - 1] == joueurCourant || plateauDeJeu[x + 1, y - 1] == (-joueurCourant)))
+                    {
+                        AjouterDeplacement(x, y, x + 1, y - 1);
+                    }
+                }
+                            else if (joueurCourant == NOIR)
+            {
+
+            } 
+                */
+                for (int i = 0; i < decalagesX.Length; i++)
+                {
+                    if (DansLesLimites(x +decalagesX[i], y - 1))
+                    {
+                        if (!(plateauDeJeu[x + decalagesX[i], y - 1] == joueurCourant || plateauDeJeu[x + decalagesX[i], y - 1] == (-joueurCourant)))
+                        {
+                            AjouterDeplacement(x, y, x + decalagesX[i], y - 1);
+                        }
+                    }
+                }
+            }
 
 
-            // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
-            int[] directionsY = { avant, -avant };
+
+
+                // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
+                int[] directionsY = { avant, -avant };
+
+
 
             // TODO ÉLÈVE - B : PRISES
             // Une prise est possible lorsqu'un pion adverse se trouve sur la case
@@ -355,6 +409,26 @@ namespace JeuDeShadi
             // Utilisez DansLesLimites(...), EstUnAdversaire(...) et
             // AjouterPrise(...). À vous de construire les calculs, les boucles
             // et les conditions nécessaires.
+
+
+ 
+            for (int i = 0; i < decalagesX.Length; i++)
+            {
+                for (int j = 0; j < directionsY.Length; j++)
+                {
+                    int xIntermediaire = x + decalagesX[i];
+                    int yIntermediaire = y + directionsY[j];
+                    int xDestination = x + decalagesX[i] * 2;
+                    int yDestination = y + directionsY[j] * 2;
+                    if (DansLesLimites(xIntermediaire, yIntermediaire) && DansLesLimites(xDestination, yDestination))
+                    {
+                        if (EstUnAdversaire(xIntermediaire, yIntermediaire, couleurPion) && plateauDeJeu[xDestination, yDestination] == VIDE)
+                        {
+                            AjouterPrise(x, y, xDestination, yDestination);
+                        }
+                    }
+                }
+            }
         }
 
         /// <summary>
